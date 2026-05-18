@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= announcement.title %></title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="container">
+    <a class="btn btn-light" href="/">На головну</a>
+
+    <section class="panel" style="margin-top: 18px;">
+      <span class="badge"><%= categoryLabels[announcement.category] %></span>
+
+      <h1 class="page-title"><%= announcement.title %></h1>
+
+      <p class="price">Ціна: <%= announcement.price %> грн</p>
+
+      <p class="muted">
+        Опубліковано:
+        <%= new Date(announcement.createdAt).toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric' }) %>
+      </p>
+
+      <hr>
+
+      <p class="full-text"><%= announcement.description %></p>
+
+      <div class="card">
+        <strong>Контакти:</strong>
+        <p><%= announcement.contactInfo %></p>
+      </div>
+
+      <div class="actions">
+        <button id="delete-btn" class="btn btn-danger" type="button">
+          Видалити
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const deleteBtn = document.querySelector('#delete-btn');
+    const announcementId = Number('<%= announcement.id %>');
+
+    deleteBtn.addEventListener('click', async () => {
+      const confirmed = confirm('Ви впевнені що хочете видалити це оголошення?');
+
+      if (!confirmed) {
+        return;
+      }
+
+      const response = await fetch(`/announcements/${announcementId}`, {
+        method: 'DELETE'
+      });
+
+      if (response.status === 204) {
+        window.location.href = '/';
+      }
+    });
+  </script>
+</body>
+</html>

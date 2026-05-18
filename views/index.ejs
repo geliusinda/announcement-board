@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дошка оголошень</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <h1 class="page-title">Дошка оголошень</h1>
+      <a class="btn btn-primary" href="/announcements">Додати оголошення</a>
+    </div>
+
+    <form class="filters" action="/" method="GET">
+      <input type="text" name="search" value="<%= search %>" placeholder="Шукати оголошення...">
+      <select name="sort">
+        <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Новіші спочатку</option>
+        <option value="oldest" <%= sort === 'oldest' ? 'selected' : '' %>>Старіші спочатку</option>
+      </select>
+      <button class="btn btn-primary" type="submit">Знайти</button>
+    </form>
+
+    <% if (announcements.length === 0) { %>
+      <section class="panel">
+        <p class="muted">Оголошень не знайдено</p>
+      </section>
+    <% } else { %>
+      <section class="list">
+        <% announcements.forEach((item) => { %>
+          <article class="card">
+            <span class="badge"><%= categoryLabels[item.category] %></span>
+            <h2 class="card-title"><%= item.title %></h2>
+            <p class="muted">
+              <%= item.description.length > 100 ? item.description.slice(0, 100) + '...' : item.description %>
+            </p>
+            <p class="price"><%= item.price %> грн</p>
+            <p class="muted">
+              <%= new Date(item.createdAt).toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric' }) %>
+            </p>
+            <a class="btn btn-light" href="/announcements/<%= item.id %>">Детальніше</a>
+          </article>
+        <% }) %>
+      </section>
+    <% } %>
+
+    <% if (totalPages > 1) { %>
+      <nav class="pagination">
+        <a class="page-link <%= currentPage === 1 ? 'disabled' : '' %>" href="<%= buildPageUrl(currentPage - 1, search, sort) %>">Попередня</a>
+
+        <% for (let page = 1; page <= totalPages; page++) { %>
+          <a class="page-link <%= page === currentPage ? 'active' : '' %>" href="<%= buildPageUrl(page, search, sort) %>"><%= page %></a>
+        <% } %>
+
+        <a class="page-link <%= currentPage === totalPages ? 'disabled' : '' %>" href="<%= buildPageUrl(currentPage + 1, search, sort) %>">Наступна</a>
+      </nav>
+    <% } %>
+  </main>
+</body>
+</html>

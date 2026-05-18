@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Створити оголошення</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="container">
+    <a class="btn btn-light" href="/">На головну</a>
+
+    <section class="panel" style="margin-top: 18px;">
+      <h1 class="page-title">Створити оголошення</h1>
+
+      <form action="/announcements" method="POST">
+        <div class="field">
+          <label>Категорія</label>
+
+          <div class="radio-grid">
+            <label class="radio-card">
+              <input type="radio" name="category" value="sale" required <%= values.category === 'sale' ? 'checked' : '' %>>
+              Продаж
+            </label>
+
+            <label class="radio-card">
+              <input type="radio" name="category" value="service" <%= values.category === 'service' ? 'checked' : '' %>>
+              Послуги
+            </label>
+
+            <label class="radio-card">
+              <input type="radio" name="category" value="job" <%= values.category === 'job' ? 'checked' : '' %>>
+              Робота
+            </label>
+
+            <label class="radio-card">
+              <input type="radio" name="category" value="other" <%= values.category === 'other' ? 'checked' : '' %>>
+              Інше
+            </label>
+          </div>
+
+          <% if (errors.category) { %>
+            <div class="error-text"><%= errors.category %></div>
+          <% } %>
+        </div>
+
+        <div class="field">
+          <label for="title">Назва</label>
+          <input id="title" name="title" type="text" minlength="5" maxlength="100" required placeholder="Коротка назва оголошення" value="<%= values.title || '' %>">
+
+          <% if (errors.title) { %>
+            <div class="error-text"><%= errors.title %></div>
+          <% } %>
+        </div>
+
+        <div class="field">
+          <label for="description">Опис</label>
+          <textarea id="description" name="description" rows="6" required minlength="10" placeholder="Детальний опис оголошення..."><%= values.description || '' %></textarea>
+
+          <% if (errors.description) { %>
+            <div class="error-text"><%= errors.description %></div>
+          <% } %>
+        </div>
+
+        <div class="field">
+          <label for="price">Ціна</label>
+          <input id="price" name="price" type="number" min="0.01" step="0.01" required value="<%= values.price || '' %>">
+
+          <% if (errors.price) { %>
+            <div class="error-text"><%= errors.price %></div>
+          <% } %>
+        </div>
+
+        <div class="field">
+          <label for="contactInfo">Контакти</label>
+          <input id="contactInfo" name="contactInfo" type="text" required minlength="5" placeholder="Email або телефон" value="<%= values.contactInfo || '' %>">
+
+          <% if (errors.contactInfo) { %>
+            <div class="error-text"><%= errors.contactInfo %></div>
+          <% } %>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">Опублікувати</button>
+          <a class="btn btn-light" href="/">Скасувати</a>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
